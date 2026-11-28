@@ -98,14 +98,14 @@ public class NeuralNetwork {
     // Backpropagation and gradient descent
     public void train(double x, double y, int actualLabel, double learningRate) {
 
-        // 1. Set up arrays and variables
+        // Set up arrays and variables
         double[] hiddenSumsBeforeRelu = new double[8];
         double[] hiddenOutputs = new double[8];
 
         double outputSum = 0;
         double prediction;
 
-        // 2. Forward propagation
+        // Forward propagation
 
         // Calculate hidden layer weighted sums
         for (int i = 0; i < 8; i++) {
@@ -127,10 +127,10 @@ public class NeuralNetwork {
         // Apply sigmoid
         prediction = 1.0 / (1.0 + Math.exp(-outputSum));
 
-        // 3. Calculate output error
+        // Calculate output error
         double outputError = prediction - actualLabel;
 
-        // 4. Calculate output weight gradients
+        // Calculate output weight gradients
         double[] outputWeightGradients = new double[8];
 
         for (int i = 0; i < 8; i++) {
@@ -140,7 +140,7 @@ public class NeuralNetwork {
         // Calculate output bias gradient
         double outputBiasGradient = outputError;
 
-        // 5. Calculate hidden errors
+        // Calculate hidden errors
         double[] hiddenErrors = new double[8];
 
         for (int i = 0; i < 8; i++) {
@@ -156,7 +156,7 @@ public class NeuralNetwork {
             hiddenErrors[i] = outputError * outputWeights[i] * reluDerivative;
         }
 
-        // 6. Calculate input weight gradients
+        // Calculate input weight gradients
         double[][] inputWeightGradients = new double[2][8];
 
         for (int i = 0; i < 8; i++) {
@@ -166,14 +166,14 @@ public class NeuralNetwork {
             inputWeightGradients[1][i] = hiddenErrors[i] * y;
         }
 
-        // 7. Calculate hidden bias gradients
+        // Calculate hidden bias gradients
         double[] hiddenBiasGradients = new double[8];
 
         for (int i = 0; i < 8; i++) {
             hiddenBiasGradients[i] = hiddenErrors[i];
         }
 
-        // 8. Update weights and biases using gradient descent
+        // Update weights and biases using gradient descent
         for (int i = 0; i < 8; i++) {
 
             outputWeights[i] -= learningRate * outputWeightGradients[i];
